@@ -14,7 +14,7 @@ const sendEmail = async (firstname, lastname, email, message, mobile) => {
   const mailOptions = {
     from: process.env.SMTP_USER,
     to: process.env.CONTACT_EMAIL,
-    subject: 'Test Email from Atta Wala',
+    subject: `Enquiry from Mr/Mrs ${firstname}`,
     text: `You have a new enquiry message:\n\nFirst Name: ${firstname}\nLast Name: ${lastname}\nEmail: ${email}\nMobile: ${mobile}\nMessage: ${message}`,
   };
   await transporter.sendMail(mailOptions);

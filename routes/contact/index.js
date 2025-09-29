@@ -12,7 +12,7 @@ router.post('/', async (req, res) => {
     return res.status(400).json({ error: 'All fields are required.' });
   }
 
-  // TODO: Save contact message to database or send email
+  // send email
   await sendEmail(firstname, lastname, email, message, mobile);
   res.status(200).json({ message: 'Your message has been received. Thank you for contacting us!' });
 });
